@@ -148,7 +148,7 @@ export default function LoginForm() {
                       <div className="relative">
                         <Mail className="absolute w-4 h-4 left-3 top-[11px] text-slate-400" />
                         <Input
-                          placeholder="name@pharmetix.com"
+                          placeholder="name@osudpati.com"
                           className="pl-10 border-slate-200 focus:border-primary/50 focus:ring-primary/50 rounded-xl"
                           {...field}
                         />
@@ -215,7 +215,7 @@ export default function LoginForm() {
 
           <div className="mt-6 text-center">
             <p className="text-sm font-medium text-slate-500">
-              New to Pharmetix?{" "}
+              New to Osudpati?{" "}
               <Link
                 href="/auth/register"
                 className="font-bold text-primary/60 hover:underline decoration-2 underline-offset-4"

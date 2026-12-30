@@ -16,10 +16,10 @@ export default function PrivacyPolicyPage() {
             1. Introduction
           </h2>
           <p>
-            Welcome to Pharmetix. We are committed to protecting your personal
+            Welcome to Osudpati. We are committed to protecting your personal
             information and your right to privacy. If you have any questions or
             concerns about our policy, or our practices with regards to your
-            personal information, please contact us at support@pharmetix.com.
+            personal information, please contact us at support@osudpati.com.
           </p>
         </section>
 
@@ -72,10 +72,10 @@ export default function PrivacyPolicyPage() {
           </h2>
           <p>
             If you have questions or comments about this policy, you may email
-            us at support@pharmetix.com or by post to:
+            us at support@osudpati.com or by post to:
           </p>
           <address className="not-italic mt-2">
-            Pharmetix Healthcare Ltd.
+            Osudpati Healthcare Ltd.
             <br />
             Level 4, Health Tower, Dhaka, Bangladesh
           </address>

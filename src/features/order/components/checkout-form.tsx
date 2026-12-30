@@ -395,7 +395,7 @@ export function CheckoutForm({ user }: { user: IUser }) {
               </div>
 
               <p className="text-[12px] text-center text-slate-400 font-medium">
-                By confirming, you agree to Pharmetix Terms of Service.
+                By confirming, you agree to Osudpati Terms of Service.
               </p>
             </CardContent>
           </Card>

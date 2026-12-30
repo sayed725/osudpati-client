@@ -1,11 +1,11 @@
-# 🏥 Pharmetix Client (MediStore)
+# 🏥 Osudpati Client (MediStore)
 
 [![Next.js](https://img.shields.io/badge/Next.js-v16.1-black?logo=next.js)](https://nextjs.org/)
 [![TailwindCSS](https://img.shields.io/badge/Tailwind-v4-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
 [![Zustand](https://img.shields.io/badge/State-Zustand-orange)](https://zustand-demo.pmnd.rs/)
 [![React Query](https://img.shields.io/badge/Data-React%20Query-red)](https://tanstack.com/query/latest)
 
-Pharmetix is a high-performance, responsive pharmaceutical e-commerce platform. This repository contains the **Frontend Client**, built with a focus on visual excellence, snappy interactions, and strict role-based security.
+Osudpati is a high-performance, responsive pharmaceutical e-commerce platform. This repository contains the **Frontend Client**, built with a focus on visual excellence, snappy interactions, and strict role-based security.
 
 ---
 
@@ -144,13 +144,13 @@ src/
 
 ```bash
 # Clone the project
-git clone https://github.com/sheikh-saiyam/pharmetix-client.git
+git clone https://github.com/sayed725/osudpati-client.git
 
 # Enter the directory
-cd pharmetix-client
+cd osudpati-client
 
 # Install dependencies
-pnpm install
+npm install
 ```
 
 ### Environment Variables
@@ -169,7 +169,7 @@ NEXT_PUBLIC_BETTER_AUTH_URL="http://localhost:3000"
 ### Development
 
 ```bash
-pnpm dev
+npm run dev
 ```
 
 The app will be available at `http://localhost:3000`.

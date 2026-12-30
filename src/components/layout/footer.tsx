@@ -75,7 +75,7 @@ export function Footer() {
             <Link href="/" className="inline-block">
               <Image
                 src={Logo}
-                alt="Pharmetix"
+                alt="Osudpati"
                 width={150}
                 height={50}
                 className="brightness-90 select-none"
@@ -97,7 +97,7 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-3 text-slate-600 text-sm">
                 <Mail className="h-4 w-4 text-primary" />
-                <span>support@pharmetix.com</span>
+                <span>support@osudpati.com</span>
               </div>
             </div>
           </div>
@@ -246,8 +246,8 @@ export function Footer() {
       <div className="bg-white border-t border-slate-200">
         <div className="container mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-slate-500">
-            © {currentYear} <strong>Pharmetix</strong>. All rights reserved.
-            Managed by Pharmetix Healthcare Ltd.
+            © {currentYear} <strong>Osudpati</strong>. All rights reserved.
+            Managed by Osudpati Healthcare Ltd.
           </p>
 
           <div className="flex flex-col md:flex-row items-center gap-8">

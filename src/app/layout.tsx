@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pharmetix",
+  title: "Osudpati",
   description: "Your Trusted Online Medicine Shop",
 };
 

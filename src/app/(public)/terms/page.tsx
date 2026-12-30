@@ -18,9 +18,9 @@ export default function TermsConditionsPage() {
             1. Agreement to Terms
           </h2>
           <p>
-            Welcome to Pharmetix. These Terms of Service constitute a legally
+            Welcome to Osudpati. These Terms of Service constitute a legally
             binding agreement made between you, whether personally or on behalf
-            of an entity and Pharmetix Healthcare Ltd.
+            of an entity and Osudpati Healthcare Ltd.
           </p>
         </section>
 
@@ -67,7 +67,7 @@ export default function TermsConditionsPage() {
           </h2>
           <p>
             These Terms shall be governed by and defined following the laws of
-            Bangladesh. Pharmetix Healthcare Ltd and yourself irrevocably
+            Bangladesh. Osudpati Healthcare Ltd and yourself irrevocably
             consent that the courts of Bangladesh shall have exclusive
             jurisdiction to resolve any dispute which may arise in connection
             with these terms.

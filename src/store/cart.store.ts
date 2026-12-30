@@ -74,7 +74,7 @@ export const useCartStore = create<CartState>()(
         get().items.reduce((acc, item) => acc + item.price * item.quantity, 0),
     }),
     {
-      name: "pharmetix-cart",
+      name: "osudpati-cart",
     },
   ),
 );

@@ -2,7 +2,7 @@ import RegisterForm from "@/features/auth/components/register-form";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Register - Pharmetix",
+  title: "Register - Osudpati",
   description: "Create a new account",
 };
 

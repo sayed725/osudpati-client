@@ -75,7 +75,7 @@ export default function CookiePolicyPage() {
           <p className="mt-4">
             If you are still looking for more information then you can contact
             us through one of our preferred contact methods:{" "}
-            <strong>support@pharmetix.com</strong>
+            <strong>support@osudpati.com</strong>
           </p>
         </section>
       </div>

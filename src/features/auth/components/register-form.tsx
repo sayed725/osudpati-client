@@ -69,7 +69,7 @@ export default function RegisterForm() {
           router.refresh();
 
           toast.success("Registration successfully completed 🎉", {
-            description: "Welcome to Pharmetix!",
+            description: "Welcome to Osudpati!",
             duration: 4000,
           });
           if (values.role === UserRole.CUSTOMER) {
@@ -94,7 +94,7 @@ export default function RegisterForm() {
           <Image src={Logo} alt="Logo" width={1080} height={720} />
         </div>
         <p className="text-lg font-medium text-slate-600">
-          Join the Pharmetix network
+          Join the Osudpati network
         </p>
       </div>
 
@@ -217,7 +217,7 @@ export default function RegisterForm() {
                       <div className="relative">
                         <Mail className="absolute w-4 h-4 left-3 top-[11px] text-slate-400" />
                         <Input
-                          placeholder="name@pharmetix.com"
+                          placeholder="name@osudpati.com"
                           className="pl-10 border-slate-200 focus:border-primary/50 focus:ring-primary/50 rounded-xl"
                           {...field}
                         />

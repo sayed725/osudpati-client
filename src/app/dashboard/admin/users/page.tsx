@@ -271,7 +271,7 @@ export default function UsersPage() {
     <div className="space-y-6">
       <DashboardPageHeader
         title="Manage Users"
-        description="Manage all users in the Pharmetix platform"
+        description="Manage all users in the Osudpati platform"
         Icon={Users}
       />
 

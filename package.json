@@ -1,5 +1,5 @@
 {
-  "name": "pharmetix-client",
+  "name": "osudpati-client",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "launch": "pnpm lint && pnpm build && pnpm start -p 3001"
+    "launch": "npm run lint && npm run build && npm run start -- -p 3001"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

@@ -76,9 +76,9 @@ export function Footer() {
               <Image
                 src={Logo}
                 alt="Osudpati"
-                width={150}
-                height={50}
-                className="brightness-90 select-none"
+                width={160}
+                height={32}
+                className="brightness-90 select-none w-[160px] h-auto object-contain"
               />
             </Link>
             <p className="text-slate-600 text-sm leading-relaxed max-w-sm">

@@ -113,10 +113,10 @@ export function AppSidebar() {
           >
             <Image
               src={Logo}
-              alt="Logo"
-              width={1080}
-              height={720}
-              className="rounded-sm w-full h-[60px]"
+              alt="Osudpati"
+              width={795}
+              height={157}
+              className="rounded-sm w-full h-[50px] object-contain"
             />
           </Link>
         </div>

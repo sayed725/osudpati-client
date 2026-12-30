@@ -4,7 +4,7 @@ import { z } from "zod";
 // add NODE_ENV in here
 export const env = createEnv({
   server: {
-    IMGBB_API_KEY: z.string(),
+    IMGBB_API_KEY: z.string().optional(),
   },
 
   client: {

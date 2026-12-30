@@ -195,7 +195,13 @@ const ClientNavbar = ({
             >
               <SheetHeader className="border-b pb-4">
                 <SheetTitle className="text-left flex items-center gap-2 select-none">
-                  <Image src={Logo} alt="Arogga" width={150} height={50} />
+                  <Image
+                    src={Logo}
+                    alt="Osudpati"
+                    width={150}
+                    height={30}
+                    className="w-[150px] h-auto object-contain"
+                  />
                 </SheetTitle>
               </SheetHeader>
               <div className="flex-1 overflow-y-auto">
@@ -214,10 +220,10 @@ const ClientNavbar = ({
         <Link href="/" className="shrink-0 select-none mr-auto lg:mr-0">
           <Image
             src={Logo}
-            alt="Arogga"
-            width={120}
-            height={40}
-            className="lg:w-[140px] lg:h-[50px]"
+            alt="Osudpati"
+            width={160}
+            height={32}
+            className="w-[130px] lg:w-[160px] h-auto object-contain"
             priority
           />
         </Link>

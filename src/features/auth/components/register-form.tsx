@@ -90,8 +90,14 @@ export default function RegisterForm() {
     <div className="w-full max-w-[450px] mx-auto overflow-hidden">
       {/* Brand Header */}
       <div className="flex flex-col items-center mb-4">
-        <div className="w-[150px] h-auto select-none">
-          <Image src={Logo} alt="Logo" width={1080} height={720} />
+        <div className="w-[180px] h-auto select-none">
+          <Image
+            src={Logo}
+            alt="Osudpati"
+            width={795}
+            height={157}
+            className="w-full h-auto object-contain"
+          />
         </div>
         <p className="text-lg font-medium text-slate-600">
           Join the Osudpati network

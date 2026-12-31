@@ -1,4 +1,5 @@
 import { ICategoriesResponse } from "@/features/medicine/medicine.type";
+import { CACHE_TAGS, REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import { fetchApi } from "@/lib/fetch-api";
 
 export const categoryService = {
@@ -12,6 +13,11 @@ export const categoryService = {
     return fetchApi<ICategoriesResponse>("/api/v1/categories", {
       method: "GET",
       params,
+      skipAuth: true,
+      next: {
+        revalidate: REVALIDATE_SECONDS,
+        tags: [CACHE_TAGS.categories],
+      },
     });
   },
 };

@@ -7,8 +7,10 @@ import { categoryService } from "@/features/category/services/category.service";
 import { reviewService } from "@/features/review/services/review.service";
 import { medicineService } from "@/features/medicine/services/medicine.service";
 
+export const revalidate = 600; // 10 minutes (ISR)
+
 export default async function Home() {
-  const categories = await categoryService.getAll();
+  const categories = await categoryService.getAll({ limit: 50 });
   const reviews = await reviewService.getAll();
 
   const personalCareMedicines = await medicineService.getAll({
@@ -31,7 +33,7 @@ export default async function Home() {
       />
       <main className="mx-auto md:px-6 w-full overflow-hidden">
         <HeroBanner />
-        <CategoryGrid categories={categories.data.slice(0, 12)} />
+        <CategoryGrid categories={categories.data} />
         <ProductShowcase
           title="Especially For You"
           products={personalCareMedicines.data}

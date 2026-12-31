@@ -1,16 +1,45 @@
 "use client";
 
-import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { ICategory } from "@/features/medicine/medicine.type";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export function CategoryGrid({ categories }: { categories: ICategory[] }) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateScrollButtons = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateScrollButtons();
+    window.addEventListener("resize", updateScrollButtons);
+    return () => window.removeEventListener("resize", updateScrollButtons);
+  }, [categories, updateScrollButtons]);
+
+  const scrollByDirection = (direction: "left" | "right") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const distance = Math.max(el.clientWidth * 0.8, 240);
+    el.scrollBy({
+      left: direction === "left" ? -distance : distance,
+      behavior: "smooth",
+    });
+  };
+
   return (
-    <section className="py-12 bg-white">
+    <section className="py-8 bg-white">
       <div>
         {/* Header Section */}
-        <div className="flex items-end justify-between mb-8">
+        <div className="flex items-end justify-between gap-4 mb-5">
           <div className="space-y-1">
             <h2 className="text-2xl md:text-3xl font-semibold text-slate-900 tracking-tight">
               Browse by Category
@@ -19,50 +48,83 @@ export function CategoryGrid({ categories }: { categories: ICategory[] }) {
               Find exactly what you need from our verified health essentials.
             </p>
           </div>
+
+          {/* Slider Controls */}
+          <div className="flex items-center gap-2 shrink-0">
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={() => scrollByDirection("left")}
+              disabled={!canScrollLeft}
+              aria-label="Previous categories"
+              className="h-9 w-9 rounded-full border-slate-200 hover:border-primary hover:text-primary disabled:opacity-40"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={() => scrollByDirection("right")}
+              disabled={!canScrollRight}
+              aria-label="Next categories"
+              className="h-9 w-9 rounded-full border-slate-200 hover:border-primary hover:text-primary disabled:opacity-40"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
 
-        {/* Grid Structure */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6">
-          {categories.map((category) => (
-            <Link
-              key={category.id}
-              href={`/medicines?categoryId=${category.id}`}
-              className="group block"
-            >
-              <Card className="relative h-full border border-slate-100 bg-white shadow-xs hover:shadow-xl hover:shadow-emerald-500/5 hover:-translate-y-1 transition-all duration-300 rounded-[1rem] overflow-hidden">
-                <div className="flex flex-col items-center p-4 space-y-4">
-                  {/* Icon/Image Container */}
-                  <div className="relative h-16 w-16 md:h-20 md:w-20 rounded-md bg-slate-50 flex items-center justify-center p-4 group-hover:bg-primary/50 transition-colors duration-300">
-                    {category.image ? (
-                      <Image
-                        src={category.image}
-                        alt={category.name}
-                        width={80}
-                        height={80}
-                        className="object-contain opacity-80 group-hover:opacity-100 transition-opacity"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src =
-                            "https://www.svgrepo.com/show/475127/healthcare.svg";
-                        }}
-                      />
-                    ) : (
-                      <div className="h-full w-full rounded-full bg-slate-200 animate-pulse" />
-                    )}
-                  </div>
+        {/* Horizontal Slider */}
+        <div
+          ref={scrollRef}
+          onScroll={updateScrollButtons}
+          className="flex gap-3 md:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {categories.map((category) => {
+            const itemCount = category._count?.medicines ?? 0;
+            return (
+              <Link
+                key={category.id}
+                href={`/medicines?categoryId=${category.id}`}
+                className="group block shrink-0 snap-start w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1.5rem)/3)] md:w-[calc((100%-3rem)/4)] lg:w-[calc((100%-5rem)/6)]"
+              >
+                <div className="relative h-28 md:h-32 w-full rounded-xl overflow-hidden border border-slate-200/70 bg-gradient-to-br from-emerald-900 to-emerald-700 shadow-xs hover:shadow-lg hover:shadow-primary/15 transition-all duration-300">
+                  {/* Full-bleed background image */}
+                  {category.image ? (
+                    <Image
+                      src={category.image}
+                      alt={category.name}
+                      fill
+                      sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 17vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src =
+                          "https://www.svgrepo.com/show/475127/healthcare.svg";
+                      }}
+                    />
+                  ) : null}
 
-                  {/* Text Label */}
-                  <div className="text-center">
-                    <span className="block text-lg font-semibold text-slate-700 group-hover:text-emerald-600 transition-colors line-clamp-1">
+                  {/* Gradient overlay for readable text */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10 group-hover:from-black/85 transition-colors duration-300" />
+
+                  {/* Text overlay */}
+                  <div className="absolute inset-0 flex flex-col justify-end p-3 text-left">
+                    <span className="block text-sm md:text-base font-semibold text-white leading-tight line-clamp-1 drop-shadow-xs">
                       {category.name}
                     </span>
+                    <span className="text-xs font-medium text-white/85 mt-0.5">
+                      {itemCount} {itemCount === 1 ? "item" : "items"}
+                    </span>
                   </div>
-                </div>
 
-                {/* Subtle bottom indicator */}
-                <div className="absolute bottom-0 left-0 right-0 h-1 bg-primary/50 scale-x-0 group-hover:scale-x-100 transition-transform origin-center" />
-              </Card>
-            </Link>
-          ))}
+                  {/* Subtle bottom hover accent */}
+                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300" />
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

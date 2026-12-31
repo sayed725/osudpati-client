@@ -5,6 +5,7 @@ import { z } from "zod";
 export const env = createEnv({
   server: {
     IMGBB_API_KEY: z.string().optional(),
+    REVALIDATE_SECRET: z.string().optional(),
   },
 
   client: {
@@ -16,6 +17,7 @@ export const env = createEnv({
   runtimeEnv: {
     NEXT_PUBLIC_NODE_ENV: process.env.NODE_ENV,
     IMGBB_API_KEY: process.env.IMGBB_API_KEY,
+    REVALIDATE_SECRET: process.env.REVALIDATE_SECRET,
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
     NEXT_PUBLIC_BETTER_AUTH_URL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL,
   },

@@ -27,6 +27,7 @@ import {
 } from "@/components/ui/sheet";
 import { useMedicines } from "@/features/medicine/hooks/use-medicines";
 import { ICategory } from "@/features/medicine/medicine.type";
+import { useAuth } from "@/features/auth/hooks/use-auth";
 import { authClient } from "@/lib/auth-client";
 import { useCartStore } from "@/store/cart.store";
 import { IUser, UserRole } from "@/types/user.type";
@@ -56,7 +57,7 @@ const MobileMenu = ({
   onLogout,
 }: {
   categories: ICategory[];
-  user: IUser;
+  user?: IUser;
   onClose: () => void;
   onLogout: () => void;
 }) => (
@@ -159,12 +160,14 @@ const MobileMenu = ({
 
 const ClientNavbar = ({
   categories,
-  user,
+  user: initialUser,
 }: {
   categories: ICategory[];
-  user: IUser;
+  user?: IUser;
 }) => {
   const router = useRouter();
+  const { user: sessionUser } = useAuth();
+  const user = (sessionUser as IUser | undefined) ?? initialUser;
   const [searchQuery, setSearchQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const pathName = usePathname();

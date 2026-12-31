@@ -1,3 +1,4 @@
+import { CACHE_TAGS, REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import { fetchApi } from "@/lib/fetch-api";
 import {
   IGetMedicinesParams,
@@ -20,12 +21,22 @@ export const medicineService = {
     return fetchApi<IMedicinesResponse>("/api/v1/medicines", {
       method: "GET",
       params: params as Record<string, string | number | boolean | undefined>,
+      skipAuth: true,
+      next: {
+        revalidate: REVALIDATE_SECONDS,
+        tags: [CACHE_TAGS.medicines],
+      },
     });
   },
 
   getById: async (id: string) => {
     return fetchApi<IMedicineResponse>(`/api/v1/medicines/${id}`, {
       method: "GET",
+      skipAuth: true,
+      next: {
+        revalidate: REVALIDATE_SECONDS,
+        tags: [CACHE_TAGS.medicines, CACHE_TAGS.medicine(id)],
+      },
     });
   },
 

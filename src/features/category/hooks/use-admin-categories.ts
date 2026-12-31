@@ -1,5 +1,6 @@
 "use client";
 
+import { revalidateCategoriesAction } from "@/actions/revalidate";
 import { fetchApi } from "@/lib/fetch-api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -16,6 +17,7 @@ export const useCreateCategory = () => {
     onSuccess: () => {
       toast.success("Category created");
       queryClient.invalidateQueries({ queryKey: ["categories"] });
+      void revalidateCategoriesAction();
     },
     onError: (error) =>
       toast.error(
@@ -43,6 +45,7 @@ export const useUpdateCategory = () => {
     onSuccess: () => {
       toast.success("Category updated");
       queryClient.invalidateQueries({ queryKey: ["categories"] });
+      void revalidateCategoriesAction();
     },
     onError: (error) =>
       toast.error(
@@ -63,6 +66,7 @@ export const useDeleteCategory = () => {
     onSuccess: () => {
       toast.success("Category deleted");
       queryClient.invalidateQueries({ queryKey: ["categories"] });
+      void revalidateCategoriesAction();
     },
     onError: (error) =>
       toast.error(

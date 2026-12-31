@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { IGetMedicinesParams } from "../medicine.type";
+import { IGetMedicinesParams, IMedicineResponse } from "../medicine.type";
 import { medicineService } from "../services/medicine.service";
 
 export const useMedicines = (params?: IGetMedicinesParams) => {
@@ -11,10 +11,11 @@ export const useMedicines = (params?: IGetMedicinesParams) => {
   });
 };
 
-export const useMedicine = (id: string) => {
+export const useMedicine = (id: string, initialData?: IMedicineResponse) => {
   return useQuery({
     queryKey: ["medicine", id],
     queryFn: () => medicineService.getById(id),
     enabled: !!id,
+    initialData,
   });
 };

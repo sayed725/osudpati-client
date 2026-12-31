@@ -2,13 +2,19 @@ import { env } from "@/env";
 
 type FetchOptions = RequestInit & {
   params?: Record<string, string | number | boolean | undefined>;
+  skipAuth?: boolean;
 };
 
 export const fetchApi = async <T = unknown>(
   endpoint: string,
   options: FetchOptions = {},
 ): Promise<T> => {
-  const { params, headers: customHeaders, ...restOptions } = options;
+  const {
+    params,
+    headers: customHeaders,
+    skipAuth = false,
+    ...restOptions
+  } = options;
 
   // Determine base URL
   const isServer = typeof window === "undefined";
@@ -42,8 +48,9 @@ export const fetchApi = async <T = unknown>(
     headers.set("Content-Type", "application/json");
   }
 
-  // Handle server-side cookie forwarding
-  if (isServer) {
+  // Handle server-side cookie forwarding only for authenticated/dynamic requests.
+  // Skipping headers() for public reads enables Next.js SSG/ISR caching.
+  if (isServer && !skipAuth) {
     const { headers: nextHeaders } = await import("next/headers");
     const cookie = (await nextHeaders()).get("cookie");
     if (cookie) {
@@ -56,7 +63,7 @@ export const fetchApi = async <T = unknown>(
     headers,
     // credentials: "include" is default behavior for same-origin fetch (client rewrites)
     // and is not applicable for manual server-to-server fetch (where we forward the Cookie header)
-    ...(isServer ? {} : { credentials: "include" }),
+    ...(isServer || skipAuth ? {} : { credentials: "include" }),
   });
 
   if (!response.ok) {

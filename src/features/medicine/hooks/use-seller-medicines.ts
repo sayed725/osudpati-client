@@ -1,5 +1,6 @@
 "use client";
 
+import { revalidateMedicinesAction } from "@/actions/revalidate";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   getSellerMedicines,
@@ -26,6 +27,8 @@ export const useCreateMedicine = () => {
     onSuccess: () => {
       toast.success("Medicine created successfully");
       queryClient.invalidateQueries({ queryKey: ["seller-medicines"] });
+      queryClient.invalidateQueries({ queryKey: ["medicines"] });
+      void revalidateMedicinesAction();
     },
     onError: (error) => {
       toast.error(
@@ -52,9 +55,12 @@ export const useUpdateMedicine = () => {
         skipUpdateQuery?: boolean;
       };
     }) => medicineService.update(id, payload, params),
-    onSuccess: () => {
+    onSuccess: (_data, variables) => {
       toast.success("Medicine updated successfully");
       queryClient.invalidateQueries({ queryKey: ["seller-medicines"] });
+      queryClient.invalidateQueries({ queryKey: ["medicines"] });
+      queryClient.invalidateQueries({ queryKey: ["medicine", variables.id] });
+      void revalidateMedicinesAction(variables.id);
     },
     onError: (error) => {
       toast.error(
@@ -69,9 +75,12 @@ export const useDeleteMedicine = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: medicineService.delete,
-    onSuccess: () => {
+    onSuccess: (_data, id) => {
       toast.success("Medicine deleted successfully");
       queryClient.invalidateQueries({ queryKey: ["seller-medicines"] });
+      queryClient.invalidateQueries({ queryKey: ["medicines"] });
+      queryClient.invalidateQueries({ queryKey: ["medicine", id] });
+      void revalidateMedicinesAction(id);
     },
     onError: (error) => {
       toast.error(

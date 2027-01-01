@@ -5,10 +5,20 @@ import { fetchApi } from "@/lib/fetch-api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
+export interface ICategoryPayload {
+  name?: string;
+  slug?: string;
+  image?: string;
+  description?: string;
+  order?: number;
+  isFeatured?: boolean;
+  isActive?: boolean;
+}
+
 export const useCreateCategory = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (payload: { name: string; image?: string }) => {
+    mutationFn: async (payload: ICategoryPayload & { name: string }) => {
       return fetchApi("/api/v1/categories", {
         method: "POST",
         body: JSON.stringify(payload),
@@ -21,8 +31,10 @@ export const useCreateCategory = () => {
     },
     onError: (error) =>
       toast.error(
-        (error as { response?: { data?: { message?: string } } }).response?.data
-          ?.message || "Failed to create",
+        (error as { message?: string; response?: { data?: { message?: string } } })
+          .response?.data?.message ||
+          (error as Error).message ||
+          "Failed to create",
       ),
   });
 };
@@ -35,7 +47,7 @@ export const useUpdateCategory = () => {
       payload,
     }: {
       id: string;
-      payload: { name?: string; image?: string };
+      payload: ICategoryPayload;
     }) => {
       return fetchApi(`/api/v1/categories/${id}`, {
         method: "PATCH",
@@ -49,8 +61,10 @@ export const useUpdateCategory = () => {
     },
     onError: (error) =>
       toast.error(
-        (error as { response?: { data?: { message?: string } } }).response?.data
-          ?.message || "Failed to update",
+        (error as { message?: string; response?: { data?: { message?: string } } })
+          .response?.data?.message ||
+          (error as Error).message ||
+          "Failed to update",
       ),
   });
 };
@@ -70,8 +84,10 @@ export const useDeleteCategory = () => {
     },
     onError: (error) =>
       toast.error(
-        (error as { response?: { data?: { message?: string } } }).response?.data
-          ?.message || "Failed to delete",
+        (error as { message?: string; response?: { data?: { message?: string } } })
+          .response?.data?.message ||
+          (error as Error).message ||
+          "Failed to delete",
       ),
   });
 };

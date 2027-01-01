@@ -1,8 +1,12 @@
 "use client";
 
 import { useCategories } from "@/features/category/hooks/use-categories";
-import { useDeleteCategory } from "@/features/category/hooks/use-admin-categories";
+import {
+  useDeleteCategory,
+  useUpdateCategory,
+} from "@/features/category/hooks/use-admin-categories";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import {
   Dialog,
@@ -28,10 +32,8 @@ export default function CategoriesPage() {
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
   const [search, setSearch] = useState("");
-  const [sortBy, setSortBy] = useState<string | undefined>("createdAt");
-  const [sortOrder, setSortOrder] = useState<"asc" | "desc" | undefined>(
-    "desc",
-  );
+  const [sortBy, setSortBy] = useState<string | undefined>("order");
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc" | undefined>("asc");
 
   const debouncedSearch = useDebounce(search, 500);
 
@@ -41,9 +43,11 @@ export default function CategoriesPage() {
     search: debouncedSearch,
     sortBy,
     sortOrder,
+    includeInactive: true,
   });
 
   const deleteMutation = useDeleteCategory();
+  const updateMutation = useUpdateCategory();
   const [open, setOpen] = useState(false);
   const [editingCategory, setEditingCategory] = useState<ICategory | null>(
     null,
@@ -88,6 +92,17 @@ export default function CategoriesPage() {
       header: "Slug",
     },
     {
+      accessorKey: "order",
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title="Order" />
+      ),
+      cell: ({ row }) => (
+        <span className="font-mono text-sm font-medium">
+          {row.original.order ?? 0}
+        </span>
+      ),
+    },
+    {
       accessorKey: "createdAt",
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title="Created At" />
@@ -103,6 +118,40 @@ export default function CategoriesPage() {
         <Badge variant="secondary">
           {row.original._count?.medicines || 0} items
         </Badge>
+      ),
+    },
+    {
+      accessorKey: "isFeatured",
+      header: "Featured",
+      cell: ({ row }) => (
+        <Switch
+          checked={Boolean(row.original.isFeatured)}
+          disabled={updateMutation.isPending}
+          onCheckedChange={(checked) =>
+            updateMutation.mutate({
+              id: row.original.id,
+              payload: { isFeatured: checked },
+            })
+          }
+          aria-label={`Toggle featured for ${row.original.name}`}
+        />
+      ),
+    },
+    {
+      accessorKey: "isActive",
+      header: "Active",
+      cell: ({ row }) => (
+        <Switch
+          checked={Boolean(row.original.isActive)}
+          disabled={updateMutation.isPending}
+          onCheckedChange={(checked) =>
+            updateMutation.mutate({
+              id: row.original.id,
+              payload: { isActive: checked },
+            })
+          }
+          aria-label={`Toggle active for ${row.original.name}`}
+        />
       ),
     },
     {
@@ -149,7 +198,7 @@ export default function CategoriesPage() {
               Add Category
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[425px] [&>button]:hidden">
+          <DialogContent className="sm:max-w-[520px] [&>button]:hidden">
             <DialogHeader className="gap-0">
               <DialogTitle className="text-lg">
                 {editingCategory ? "Edit Category" : "Add New Category"}
@@ -166,8 +215,12 @@ export default function CategoriesPage() {
                   ? {
                       id: editingCategory.id,
                       name: editingCategory.name,
+                      slug: editingCategory.slug,
                       image: editingCategory.image,
                       description: editingCategory.description,
+                      order: editingCategory.order,
+                      isFeatured: editingCategory.isFeatured,
+                      isActive: editingCategory.isActive,
                     }
                   : undefined
               }

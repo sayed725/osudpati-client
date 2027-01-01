@@ -11,6 +11,9 @@ export interface ICategory {
   slug: string;
   image?: string;
   description?: string;
+  order: number;
+  isFeatured: boolean;
+  isActive: boolean;
   createdAt: string;
   _count?: {
     medicines: number;
@@ -91,6 +94,7 @@ export interface IGetMedicinesParams {
   minPrice?: number;
   maxPrice?: number;
   isFeatured?: boolean;
+  isActive?: boolean;
   sortBy?: string;
   sortOrder?: "asc" | "desc";
 }

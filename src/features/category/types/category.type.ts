@@ -4,4 +4,7 @@ export interface IGetCategoriesParams {
   search?: string;
   sortBy?: string;
   sortOrder?: "asc" | "desc";
+  isFeatured?: boolean;
+  isActive?: boolean;
+  includeInactive?: boolean;
 }

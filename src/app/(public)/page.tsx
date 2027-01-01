@@ -43,7 +43,11 @@ export default async function Home() {
     }),
   ]);
 
-  const featuredCategories = categories.data.filter(
+  const sortedCategories = [...categories.data].sort(
+    (a, b) => (a.order ?? 0) - (b.order ?? 0),
+  );
+
+  const featuredCategories = sortedCategories.filter(
     (category) => category.isFeatured,
   );
 
@@ -65,12 +69,12 @@ export default async function Home() {
   return (
     <div className="container mx-auto flex-1 items-start md:grid md:grid-cols-[240px_minmax(0,1fr)] lg:grid-cols-[250px_minmax(0,1fr)] md:gap-10 px-6 md:px-0">
       <Sidebar
-        categories={categories.data}
+        categories={sortedCategories}
         className="hidden md:block sticky top-20 self-start"
       />
       <main className="mx-auto md:px-6 w-full overflow-hidden">
         <HeroBanner />
-        <CategoryGrid categories={categories.data} />
+        <CategoryGrid categories={sortedCategories} />
 
         {featuredMedicines.data.length > 0 && (
           <ProductShowcase
